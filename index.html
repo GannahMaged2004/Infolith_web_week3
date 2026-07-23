@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Signup Form That Doesn't Suck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="intro-panel" aria-labelledby="form-title">
+        <p class="eyebrow">assignment 1</p>
+        <h1 id="form-title">A signup form that keeps its cool.</h1>
+        <p class="intro-copy">
+          Move step by step, get helpful feedback early, and come back later
+          without losing your progress.
+        </p>
+        <ol class="progress-list" aria-label="Signup steps">
+          <li class="progress-item active" data-step-marker="1">
+            <span>About you</span>
+            <small>Basic account details</small>
+          </li>
+          <li class="progress-item" data-step-marker="2">
+            <span>Security</span>
+            <small>Strong password checks</small>
+          </li>
+          <li class="progress-item" data-step-marker="3">
+            <span>Finish</span>
+            <small>Role, terms, and submit</small>
+          </li>
+        </ol>
+      </section>
+
+      <section class="form-panel" aria-labelledby="signup-heading">
+        <div class="panel-head">
+          <p class="step-kicker" id="step-label">Step 1 of 3</p>
+          <h2 id="signup-heading">Create your account</h2>
+          <p class="panel-copy">
+            Every field is saved locally as a draft, so refreshes do not wipe
+            your progress.
+          </p>
+        </div>
+
+        <div
+          id="status-banner"
+          class="status-banner"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <form id="signup-form" novalidate>
+          <div
+            class="error-summary"
+            id="error-summary"
+            role="alert"
+            aria-live="assertive"
+            hidden
+            tabindex="-1"
+          ></div>
+
+          <section class="form-step active" data-step="1" aria-labelledby="step-1-title">
+            <h3 id="step-1-title">Tell us who you are</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="firstName">First name</label>
+                <input
+                  id="firstName"
+                  name="firstName"
+                  type="text"
+                  autocomplete="given-name"
+                  required
+                  minlength="2"
+                />
+                <p class="hint">Use at least 2 characters.</p>
+                <p class="error-message" id="firstName-error"></p>
+              </div>
+              <div class="field">
+                <label for="lastName">Last name</label>
+                <input
+                  id="lastName"
+                  name="lastName"
+                  type="text"
+                  autocomplete="family-name"
+                  required
+                  minlength="2"
+                />
+                <p class="hint">Use at least 2 characters.</p>
+                <p class="error-message" id="lastName-error"></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Work email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                required
+                inputmode="email"
+              />
+              <p class="hint">Example: name@example.com</p>
+              <p class="error-message" id="email-error"></p>
+            </div>
+          </section>
+
+          <section class="form-step" data-step="2" aria-labelledby="step-2-title">
+            <h3 id="step-2-title">Lock down your account</h3>
+            <div class="field">
+              <label for="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                required
+                minlength="8"
+                pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}"
+              />
+              <p class="hint">
+                Include 8+ characters, one uppercase letter, one lowercase
+                letter, and one number.
+              </p>
+              <p class="error-message" id="password-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                autocomplete="new-password"
+                required
+              />
+              <p class="hint">Re-enter the same password exactly.</p>
+              <p class="error-message" id="confirmPassword-error"></p>
+            </div>
+          </section>
+
+          <section class="form-step" data-step="3" aria-labelledby="step-3-title">
+            <h3 id="step-3-title">Finish your setup</h3>
+            <div class="field">
+              <label for="company">Company or project</label>
+              <input
+                id="company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                required
+                minlength="2"
+              />
+              <p class="hint">Tell us who this account is for.</p>
+              <p class="error-message" id="company-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="role">Role</label>
+              <select id="role" name="role" required>
+                <option value="">Choose your role</option>
+                <option value="founder">Founder</option>
+                <option value="student">Student</option>
+                <option value="developer">Developer</option>
+                <option value="designer">Designer</option>
+                <option value="marketer">Marketer</option>
+              </select>
+              <p class="hint">Pick the closest match for how you’ll use the app.</p>
+              <p class="error-message" id="role-error"></p>
+            </div>
+
+            <div class="field checkbox-field">
+              <label class="checkbox-label" for="termsAccepted">
+                <input
+                  id="termsAccepted"
+                  name="termsAccepted"
+                  type="checkbox"
+                  required
+                />
+                <span>I agree to the terms and privacy policy.</span>
+              </label>
+              <p class="hint">You must agree before creating an account.</p>
+              <p class="error-message" id="termsAccepted-error"></p>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <button type="button" id="back-button" class="secondary-button">
+              Back
+            </button>
+            <button type="button" id="next-button" class="primary-button">
+              Continue
+            </button>
+            <button type="submit" id="submit-button" class="primary-button">
+              Create account
+            </button>
+          </div>
+        </form>
+
+        <section id="success-card" class="success-card" hidden aria-live="polite">
+          <h3>Account created</h3>
+          <p id="success-message"></p>
+          <button type="button" id="start-over" class="secondary-button">
+            Start over
+          </button>
+        </section>
+      </section>
+    </main>
+    <script>
+const form = document.getElementById("signup-form");
+const steps = Array.from(document.querySelectorAll(".form-step"));
+const progressItems = Array.from(document.querySelectorAll(".progress-item"));
+const statusBanner = document.getElementById("status-banner");
+const errorSummary = document.getElementById("error-summary");
+const stepLabel = document.getElementById("step-label");
+const backButton = document.getElementById("back-button");
+const nextButton = document.getElementById("next-button");
+const submitButton = document.getElementById("submit-button");
+const successCard = document.getElementById("success-card");
+const successMessage = document.getElementById("success-message");
+const startOverButton = document.getElementById("start-over");
+
+const storageKey = "assignment1-signup-draft";
+let currentStep = 1;
+let isSubmitting = false;
+
+const fieldConfigs = {
+  firstName: {
+    step: 1,
+    rules: [
+      (value) =>
+        value.trim()
+          ? ""
+          : "First name is required. Enter your first name to continue.",
+      (value) =>
+        value.trim().length >= 2
+          ? ""
+          : "First name is too short. Enter at least 2 characters."
+    ]
+  },
+  lastName: {
+    step: 1,
+    rules: [
+      (value) =>
+        value.trim()
+          ? ""
+          : "Last name is required. Enter your last name to continue.",
+      (value) =>
+        value.trim().length >= 2
+          ? ""
+          : "Last name is too short. Enter at least 2 characters."
+    ]
+  },
+  email: {
+    step: 1,
+    rules: [
+      (value) =>
+        value.trim()
+          ? ""
+          : "Email is required. Enter a valid email address.",
+      (value) =>
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+          ? ""
+          : "Email is invalid. Use a format like name@example.com."
+    ]
+  },
+  password: {
+    step: 2,
+    rules: [
+      (value) =>
+        value
+          ? ""
+          : "Password is required. Create a password with at least 8 characters.",
+      (value) => {
+        const needs = [];
+
+        if (value.length < 8) {
+          needs.push("at least 8 characters");
+        }
+
+        if (!/[A-Z]/.test(value)) {
+          needs.push("one uppercase letter");
+        }
+
+        if (!/[a-z]/.test(value)) {
+          needs.push("one lowercase letter");
+        }
+
+        if (!/\d/.test(value)) {
+          needs.push("one number");
+        }
+
+        return needs.length
+          ? `Password is too weak. Add ${needs.join(", ")}.`
+          : "";
+      }
+    ]
+  },
+  confirmPassword: {
+    step: 2,
+    rules: [
+      (value) =>
+        value
+          ? ""
+          : "Confirm password is required. Re-enter the same password.",
+      (value, values) =>
+        value === values.password
+          ? ""
+          : "Confirm password does not match. Enter the same password in both fields."
+    ]
+  },
+  company: {
+    step: 3,
+    rules: [
+      (value) =>
+        value.trim()
+          ? ""
+          : "Company is required. Enter your company or project name.",
+      (value) =>
+        value.trim().length >= 2
+          ? ""
+          : "Company is too short. Enter at least 2 characters."
+    ]
+  },
+  role: {
+    step: 3,
+    rules: [
+      (value) =>
+        value
+          ? ""
+          : "Role is required. Select the role that fits you best."
+    ]
+  },
+  termsAccepted: {
+    step: 3,
+    rules: [
+      (value) =>
+        value
+          ? ""
+          : "Terms acceptance is required. Check the box to agree before submitting."
+    ]
+  }
+};
+
+function getField(name) {
+  return form.elements.namedItem(name);
+}
+
+function getValues() {
+  return {
+    firstName: getField("firstName").value,
+    lastName: getField("lastName").value,
+    email: getField("email").value,
+    password: getField("password").value,
+    confirmPassword: getField("confirmPassword").value,
+    company: getField("company").value,
+    role: getField("role").value,
+    termsAccepted: getField("termsAccepted").checked
+  };
+}
+
+function saveDraft(options = {}) {
+  const { announce = true } = options;
+  const draft = { ...getValues(), currentStep };
+  localStorage.setItem(storageKey, JSON.stringify(draft));
+  if (announce && !isSubmitting) {
+    statusBanner.textContent = "Draft saved on this device.";
+  }
+}
+
+function loadDraft() {
+  const draftRaw = localStorage.getItem(storageKey);
+  if (!draftRaw) {
+    return;
+  }
+
+  try {
+    const draft = JSON.parse(draftRaw);
+
+    Object.keys(fieldConfigs).forEach((name) => {
+      const field = getField(name);
+      if (!field) {
+        return;
+      }
+
+      if (field.type === "checkbox") {
+        field.checked = Boolean(draft[name]);
+      } else if (typeof draft[name] === "string") {
+        field.value = draft[name];
+      }
+    });
+
+    if (Number.isInteger(draft.currentStep) && draft.currentStep >= 1 && draft.currentStep <= steps.length) {
+      currentStep = draft.currentStep;
+    }
+
+    renderStep();
+    statusBanner.textContent = "Draft restored from your last visit.";
+  } catch (error) {
+    localStorage.removeItem(storageKey);
+  }
+}
+
+function clearDraft() {
+  localStorage.removeItem(storageKey);
+}
+
+function setError(name, message) {
+  const field = getField(name);
+  const errorElement = document.getElementById(`${name}-error`);
+  const hint = field.closest(".field").querySelector(".hint");
+  const describedBy = [hint?.id, message ? errorElement.id : null].filter(Boolean).join(" ");
+
+  if (message) {
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", describedBy || errorElement.id);
+  } else {
+    field.removeAttribute("aria-invalid");
+    if (hint?.id) {
+      field.setAttribute("aria-describedby", hint.id);
+    } else {
+      field.removeAttribute("aria-describedby");
+    }
+  }
+
+  field.setCustomValidity(message);
+  errorElement.textContent = message;
+}
+
+function validateField(name) {
+  const values = getValues();
+  const field = getField(name);
+  const config = fieldConfigs[name];
+  const value = field.type === "checkbox" ? field.checked : field.value;
+
+  let message = "";
+  for (const rule of config.rules) {
+    message = rule(value, values);
+    if (message) {
+      break;
+    }
+  }
+
+  setError(name, message);
+  return !message;
+}
+
+function validateStep(stepNumber) {
+  const invalidFields = Object.entries(fieldConfigs)
+    .filter(([, config]) => config.step === stepNumber)
+    .map(([name]) => ({ name, isValid: validateField(name) }))
+    .filter((entry) => !entry.isValid)
+    .map((entry) => entry.name);
+
+  if (invalidFields.length) {
+    showSummary(invalidFields);
+    getField(invalidFields[0]).focus();
+    return false;
+  }
+
+  hideSummary();
+  return true;
+}
+
+function validateAllFields() {
+  const invalidFields = Object.keys(fieldConfigs).filter((name) => !validateField(name));
+
+  if (invalidFields.length) {
+    const firstInvalidStep = fieldConfigs[invalidFields[0]].step;
+    currentStep = firstInvalidStep;
+    renderStep();
+    showSummary(invalidFields);
+    getField(invalidFields[0]).focus();
+    return false;
+  }
+
+  hideSummary();
+  return true;
+}
+
+function showSummary(invalidFields) {
+  const items = invalidFields
+    .map((name) => `<li><a href="#${name}">${document.getElementById(`${name}-error`).textContent}</a></li>`)
+    .join("");
+
+  errorSummary.innerHTML = `
+    <p><strong>Please fix the following fields:</strong></p>
+    <ul>${items}</ul>
+  `;
+  errorSummary.hidden = false;
+  errorSummary.focus();
+}
+
+function hideSummary() {
+  errorSummary.hidden = true;
+  errorSummary.innerHTML = "";
+}
+
+function updateButtons() {
+  const onLastStep = currentStep === steps.length;
+  backButton.hidden = currentStep === 1;
+  nextButton.hidden = onLastStep;
+  submitButton.style.display = onLastStep ? "inline-flex" : "none";
+
+  backButton.disabled = isSubmitting;
+  nextButton.disabled = isSubmitting;
+  submitButton.disabled = isSubmitting;
+  submitButton.textContent = isSubmitting ? "Creating account..." : "Create account";
+}
+
+function renderStep() {
+  steps.forEach((step) => {
+    step.classList.toggle("active", Number(step.dataset.step) === currentStep);
+  });
+
+  progressItems.forEach((item, index) => {
+    item.classList.toggle("active", index + 1 === currentStep);
+  });
+
+  stepLabel.textContent = `Step ${currentStep} of ${steps.length}`;
+  updateButtons();
+}
+
+function setHintsAsDescriptions() {
+  document.querySelectorAll(".field").forEach((fieldWrap) => {
+    const field = fieldWrap.querySelector("input, select");
+    const hint = fieldWrap.querySelector(".hint");
+
+    if (hint && !hint.id) {
+      hint.id = `${field.id}-hint`;
+      field.setAttribute("aria-describedby", hint.id);
+    }
+  });
+}
+
+async function submitForm() {
+  if (!validateAllFields()) {
+    statusBanner.textContent = "Your draft is still saved. Fix the highlighted fields and try again.";
+    return;
+  }
+
+  isSubmitting = true;
+  hideSummary();
+  statusBanner.textContent = "Submitting your account details...";
+  updateButtons();
+
+  try {
+    const response = await fetch("/signup", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(getValues())
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      if (data.errors) {
+        Object.entries(data.errors).forEach(([name, message]) => {
+          setError(name, message);
+        });
+
+        const invalidFields = Object.keys(data.errors);
+        currentStep = fieldConfigs[invalidFields[0]].step;
+        renderStep();
+        showSummary(invalidFields);
+        getField(invalidFields[0]).focus();
+      }
+
+      statusBanner.textContent = data.message || "Something went wrong. Please review the form and try again.";
+      return;
+    }
+
+    clearDraft();
+    form.hidden = true;
+    successCard.hidden = false;
+    successMessage.textContent = `${data.message} We saved your details and cleared your local draft.`;
+    statusBanner.textContent = "Signup completed successfully.";
+  } catch (error) {
+    statusBanner.textContent =
+      "We could not reach the server. Check your connection and try again without losing your draft.";
+  } finally {
+    isSubmitting = false;
+    updateButtons();
+  }
+}
+
+form.addEventListener("input", (event) => {
+  const field = event.target;
+  if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) {
+    return;
+  }
+
+  saveDraft({ announce: false });
+
+  if (field.getAttribute("aria-invalid") === "true") {
+    validateField(field.name);
+  }
+});
+
+form.addEventListener("blur", (event) => {
+  const field = event.target;
+  if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) {
+    return;
+  }
+
+  validateField(field.name);
+}, true);
+
+nextButton.addEventListener("click", () => {
+  if (!validateStep(currentStep)) {
+    statusBanner.textContent = "Your draft is saved. Fix this step to continue.";
+    return;
+  }
+
+  currentStep += 1;
+  saveDraft();
+  hideSummary();
+  renderStep();
+  statusBanner.textContent = "Step complete. Your progress is saved.";
+});
+
+backButton.addEventListener("click", () => {
+  currentStep -= 1;
+  saveDraft();
+  hideSummary();
+  renderStep();
+  statusBanner.textContent = "Moved to the previous step.";
+});
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  submitForm();
+});
+
+startOverButton.addEventListener("click", () => {
+  form.reset();
+  Object.keys(fieldConfigs).forEach((name) => setError(name, ""));
+  currentStep = 1;
+  form.hidden = false;
+  successCard.hidden = true;
+  successMessage.textContent = "";
+  clearDraft();
+  renderStep();
+  hideSummary();
+  statusBanner.textContent = "Form reset. You can start a new signup.";
+});
+
+setHintsAsDescriptions();
+renderStep();
+loadDraft();
+
+    </script>
+</body>
+  </html>
